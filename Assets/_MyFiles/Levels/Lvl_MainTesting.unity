@@ -119,6 +119,37 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &33897811
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 33897812}
+  m_Layer: 0
+  m_Name: Flashlight
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &33897812
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 33897811}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalPosition: {x: 0, y: 0.58, z: 0}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 561929807}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!1 &38571866
 GameObject:
   m_ObjectHideFlags: 0
@@ -772,6 +803,7 @@ GameObject:
   - component: {fileID: 561929810}
   - component: {fileID: 561929803}
   - component: {fileID: 561929808}
+  - component: {fileID: 561929811}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -906,6 +938,7 @@ Transform:
   - {fileID: 1134577636}
   - {fileID: 1072770445}
   - {fileID: 38571867}
+  - {fileID: 33897812}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &561929808
@@ -959,6 +992,9 @@ MonoBehaviour:
   recoilAmount: 0.05
   recoilSpeed: 10
   recoilRecoverySpeed: 6
+  maxMagazine: 30
+  reserveAmmo: 90
+  reloadTime: 2
 --- !u!114 &561929810
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -975,6 +1011,29 @@ MonoBehaviour:
   playerController: {fileID: 561929804}
   weaponHandler: {fileID: 561929809}
   firstPersonPivot: {fileID: 344535718}
+--- !u!114 &561929811
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 561929802}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5047e00be4848d94f906754b67c21ece, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlashlightController
+  coneAngle: 30
+  range: 20
+  edgeSoftness: 0.08
+  fpsConeAngle: 25.3
+  fpsRange: 78.7
+  fpsEdgeSoftness: 1.44
+  ambientRadius: 3
+  ambientIntensity: 0.15
+  cameraManager: {fileID: 561929808}
+  firstPersonPivot: {fileID: 344535718}
+  flashlightHolder: {fileID: 33897812}
 --- !u!1 &693398239
 GameObject:
   m_ObjectHideFlags: 0
@@ -1113,6 +1172,58 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 5.63871, y: 0.06, z: 7.1819}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &789573926
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 789573928}
+  - component: {fileID: 789573927}
+  m_Layer: 0
+  m_Name: Fog
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &789573927
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 789573926}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76ffbddba44690e4c9206301f1a1df68, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VolumetricFogController
+  densityScale: 0.85
+  fogBaseY: -0.63
+  fogHeight: 10
+  noiseScale: 2.78
+  windSpeed: 2.73
+  absorption: 2.08
+  volumetricSteps: 32
+  maxMarchDistance: 50
+--- !u!4 &789573928
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 789573926}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.9705, y: 0.06, z: -1.4044}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1994,3 +2105,4 @@ SceneRoots:
   - {fileID: 426674470}
   - {fileID: 139705760}
   - {fileID: 709641171}
+  - {fileID: 789573928}
